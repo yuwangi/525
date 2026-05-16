@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dhz.exam.mapper.QuestionMapper">
+    <select id="findAll" resultType="com.dhz.exam.entity.Question">
+        SELECT * FROM YW_QUESTION
+    </select>
+    <select id="findById" resultType="com.dhz.exam.entity.Question">
+        SELECT * FROM YW_QUESTION WHERE id = #{id}
+    </select>
+</mapper>

@@ -1,0 +1,36 @@
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: yuwangi-exam-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: yuwangi_exam
+    ports:
+      - "3526:3306"
+    volumes:
+      - ./backend/src/main/resources/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  backend:
+    build: ./backend
+    container_name: yuwangi-exam-backend
+    ports:
+      - "8526:8525"
+    environment:
+      JAVA_TOOL_OPTIONS: "-Djava.net.preferIPv4Stack=true"
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/yuwangi_exam?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: yuwangi-exam-frontend
+    ports:
+      - "3525:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:

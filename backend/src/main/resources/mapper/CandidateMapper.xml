@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dhz.exam.mapper.CandidateMapper">
+    <select id="findByTicketNumber" resultType="com.dhz.exam.entity.Candidate">
+        SELECT * FROM YW_CANDIDATE WHERE ticket_number = #{ticketNumber}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO YW_CANDIDATE (name, ticket_number, score, status)
+        VALUES (#{name}, #{ticketNumber}, #{score}, #{status})
+    </insert>
+    <update id="updateScore">
+        UPDATE YW_CANDIDATE SET score = #{score}, status = 1, exam_time = NOW() WHERE id = #{id}
+    </update>
+    <select id="findAll" resultType="com.dhz.exam.entity.Candidate">
+        SELECT * FROM YW_CANDIDATE ORDER BY exam_time DESC
+    </select>
+    <select id="findById" resultType="com.dhz.exam.entity.Candidate">
+        SELECT * FROM YW_CANDIDATE WHERE id = #{id}
+    </select>
+</mapper>

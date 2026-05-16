@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dhz.exam.mapper.ExamRecordMapper">
+    <insert id="insert">
+        INSERT INTO YW_EXAM_RECORD (candidate_id, question_id, selected_answer, is_correct)
+        VALUES (#{candidateId}, #{questionId}, #{selectedAnswer}, #{isCorrect})
+    </insert>
+    <select id="findByCandidateId" resultType="com.dhz.exam.entity.ExamRecord">
+        SELECT * FROM YW_EXAM_RECORD WHERE candidate_id = #{candidateId}
+    </select>
+</mapper>
